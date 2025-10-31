@@ -1,0 +1,28 @@
+﻿using Microsoft.Maui.Controls;
+
+namespace NavegacaoSimples.Views
+{
+    public partial class HomePage : ContentPage
+    {
+        public HomePage()
+        {
+            InitializeComponent();
+        }
+        private async void IrParaDetalhesClicked(object sender, EventArgs e)
+        {
+            var texto = MensagemEntry?.Text?.Trim();
+
+            if (string.IsNullOrEmpty(texto))
+            {
+                texto = "Nenhuma mensagem foi digitada.";
+            }
+
+            await Shell.Current.GoToAsync(
+                nameof(DetalhesPage), new Dictionary<string, object>
+                {
+                    ["mensagem"] = texto
+                });
+
+        }
+    }
+}
